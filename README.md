@@ -7,6 +7,9 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载最新测试包。
 提供 Apple Silicon（arm64）与 Intel（x86_64）两个独立安装包，请按机型下载。
 
+> ⚠️ **Intel（x86_64）版尚未在 Intel 真机测试**，仅完成构建、签名与 Rosetta 冒烟检查，
+> 可能无法正常运行。有 Apple Silicon 设备请优先使用 arm64 版。
+
 ## 文档
 
 - [互操作实现笔记（公开版）](docs/PROTOCOL-NOTES.md)：LAN 发现、NFC、BLE、Wi-Fi、SoftBus，以及投屏 / 键鼠 / 剪贴板 / 文件传输的实现记录、真机证据与已知限制。
