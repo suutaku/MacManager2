@@ -5,6 +5,7 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 ## 下载
 
 请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载最新测试包。
+提供 Apple Silicon（arm64）与 Intel（x86_64）两个独立安装包，请按机型下载。
 
 ## 文档
 
