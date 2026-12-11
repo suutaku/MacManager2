@@ -4,8 +4,11 @@ macOS 端华为多屏协同 / 华为分享的兼容实现。安装包只通过 R
 
 ## 下载
 
-请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载最新测试包。
-提供 Apple Silicon（arm64）与 Intel（x86_64）两个独立安装包，请按机型下载。
+请到 [Releases](https://github.com/suutaku/MacManager2/releases) 下载测试包。
+
+- **最新（2026-12-11）：`v1.0-beta-20261211`** —— 仅 Apple Silicon（arm64），开发者签名，含 Finder 扩展；
+  修复合盖 / 休眠唤醒后剪切板、多屏协同、文件传输不自动重连的问题。
+- **上一版：`v1.0-beta`** —— arm64 与 x86_64 两个 ad-hoc 安装包；Intel 机器请从该版本下载 x86_64 包。
 
 > ⚠️ **Intel（x86_64）版尚未在 Intel 真机测试**，仅完成构建、签名与 Rosetta 冒烟检查，
 > 可能无法正常运行。有 Apple Silicon 设备请优先使用 arm64 版。
