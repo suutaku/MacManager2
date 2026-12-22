@@ -4,16 +4,25 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ## 下载
 
-**[MacManager v1.0.9 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.9)** · 2026 年 12 月 21 日
+**[MacManager v1.0.10 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.10)** · 2026 年 12 月 22 日
 
 | Mac 类型 | 安装镜像 | 应用压缩包 | SHA-256 校验文件 |
 | --- | --- | --- | --- |
-| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.9/MacManager-1.0.9-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.9/MacManager-1.0.9-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.9/SHA256SUMS-1.0.9.txt) |
-| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.9/MacManager-1.0.9-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.9/MacManager-1.0.9-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.9/SHA256SUMS-1.0.9-x86_64.txt) |
+| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MacManager-1.0.10-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MacManager-1.0.10-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/SHA256SUMS-1.0.10.txt) |
+| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MacManager-1.0.10-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MacManager-1.0.10-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/SHA256SUMS-1.0.10-x86_64.txt) |
 
 [历史版本](https://github.com/suutaku/MacManager2/releases)
 
-### 1.0.9 更新内容
+### 1.0.10 更新内容
+
+- **从 Mac 发起多屏协同**　在菜单栏展开已连接的手机，选择「发起多屏协同」。连接多台手机时，每台都可以单独操作。
+- **显示或隐藏投屏窗口**　选择「隐藏投屏窗口」可暂停视频并保留协同。再次选择「显示投屏窗口」时，复用原会话恢复画面。请先关闭独立应用窗口再隐藏主投屏。选择「结束多屏协同」会停止本次协同与通知同步，设备仍保持连接。
+- **按设备自动协同**　勾选「连接后自动协同」，下次连接时会自动在后台建立协同。新设备默认关闭。后台协同期间，手机会显示「协同中」。建立会话时会短暂传输画面，随后暂停视频。手动结束后，本次连接不会再次自动发起。
+- **同步手机通知**　在「设置 → 多屏协同」中可以关闭默认开启的「同步手机通知」。手机需允许「在平板和电脑上显示通知」，Mac 需允许 MacManager 发送通知。协同期间，即使隐藏投屏窗口也能接收手机允许同步的通知。标题和正文遵循 macOS 通知预览设置。
+- **修复键鼠共享后投屏无法操作**　切换到投屏时，先释放按键和鼠标，再交还控制权。手机折叠、展开或旋转导致画面尺寸变化时，可以重新进入键鼠共享。
+- **修复鼠标无法跨屏**　大写锁定和已松开的按键不再阻止鼠标跨屏。实际仍按住的按键继续受到保护。
+
+### 独立应用窗口
 
 - **在独立窗口打开手机应用**　先在主投屏中打开应用，把鼠标移到窗口侧边，点击悬浮侧栏中的「＋」。每台兼容手机最多可同时打开两个独立应用窗口，主投屏仍可操作手机桌面。实际数量取决于手机支持情况。应用锁已开启或应用不支持分身时，按钮会置灰。
 - **按窗口宽度调整布局**　拖动独立应用窗口的边缘，支持自适应的应用会随窗口大小重新排版。部分应用在宽屏下可显示双栏。主投屏始终保持手机画面比例，手机转屏时随之切换。
@@ -29,15 +38,15 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ### 用 Android 手机写入标签
 
-下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.9/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.9/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
+下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
 
 打开助手，扫描 Mac 上的设备码或粘贴写卡口令。核对蓝牙地址尾号，点「确认写入」，等出现「现在请贴卡」再贴近可写的 NDEF 标签。**原内容将被覆盖**，请先用空白标签测试。保持贴近直到校验通过，移开后再结束写卡。请勿转发设备码或口令。
 
 ## 从旧版升级
 
-在 MacManager 中检查更新即可升级。1.0.0 至 1.0.8 正式版和 1.0.9 测试版用户会看到 **1.0.9**。使用日期版本号的旧测试版会显示 **20261221b**，安装后同为 1.0.9。手动升级时，请先退出 MacManager，打开对应的 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。
+在 MacManager 中检查更新即可升级。1.0.0 至 1.0.9 正式版和 1.0.10 测试版用户会看到 **1.0.10**。使用日期版本号的旧测试版会显示 **20261222**，安装后同为 1.0.10。手动升级时，请先退出 MacManager，打开对应的 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。
 
-从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.9)。
+从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.10)。
 
 两个架构的主程序和文件收发助手均以 macOS 14 为最低部署目标。Apple Silicon 版部分静态依赖由较新版 macOS 构建，尚未在 macOS 14 真机上验证。安装包使用 John's Team 自签名证书，未经 Apple 公证，不含独立 Finder 扩展。手机到 Intel Mac 的完整文件传输仍需真机验证。
 
