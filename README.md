@@ -4,23 +4,20 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ## 下载
 
-**[MacManager v1.0.10 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.10)** · 2026 年 12 月 22 日
+**[MacManager v1.0.11 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.11)** · 2026 年 12 月 23 日
 
 | Mac 类型 | 安装镜像 | 应用压缩包 | SHA-256 校验文件 |
 | --- | --- | --- | --- |
-| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MacManager-1.0.10-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MacManager-1.0.10-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/SHA256SUMS-1.0.10.txt) |
-| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MacManager-1.0.10-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MacManager-1.0.10-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/SHA256SUMS-1.0.10-x86_64.txt) |
+| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MacManager-1.0.11-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MacManager-1.0.11-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/SHA256SUMS-1.0.11.txt) |
+| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MacManager-1.0.11-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MacManager-1.0.11-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/SHA256SUMS-1.0.11-x86_64.txt) |
 
 [历史版本](https://github.com/suutaku/MacManager2/releases)
 
-### 1.0.10 更新内容
+### 1.0.11 更新内容
 
-- **从 Mac 发起多屏协同**　在菜单栏展开已连接的手机，选择「发起多屏协同」。连接多台手机时，每台都可以单独操作。
-- **显示或隐藏投屏窗口**　选择「隐藏投屏窗口」可暂停视频并保留协同。再次选择「显示投屏窗口」时，复用原会话恢复画面。请先关闭独立应用窗口再隐藏主投屏。选择「结束多屏协同」会停止本次协同与通知同步，设备仍保持连接。
-- **按设备自动协同**　勾选「连接后自动协同」，下次连接时会自动在后台建立协同。新设备默认关闭。后台协同期间，手机会显示「协同中」。建立会话时会短暂传输画面，随后暂停视频。手动结束后，本次连接不会再次自动发起。
-- **同步手机通知**　在「设置 → 多屏协同」中可以关闭默认开启的「同步手机通知」。手机需允许「在平板和电脑上显示通知」，Mac 需允许 MacManager 发送通知。协同期间，即使隐藏投屏窗口也能接收手机允许同步的通知。标题和正文遵循 macOS 通知预览设置。
-- **修复键鼠共享后投屏无法操作**　切换到投屏时，先释放按键和鼠标，再交还控制权。手机折叠、展开或旋转导致画面尺寸变化时，可以重新进入键鼠共享。
-- **修复鼠标无法跨屏**　大写锁定和已松开的按键不再阻止鼠标跨屏。实际仍按住的按键继续受到保护。
+- **修复文件拖放崩溃**　解决了从手机投屏窗口拖出文件到 Finder 时 MacManager 可能意外退出的问题。
+- **蓝牙配对列表去重**　同一蓝牙地址的重复记录只显示一次。名称相同但蓝牙地址不同的手机仍会分别显示。
+- **首次连接遇到问题时提供修复指引**　如果手机已移除配对信息（错误 14），或同一设备连续 3 次蓝牙连接超时，请到菜单栏或「设置 → 设备连接」查看处理步骤。提示不会自动删除配对记录。
 
 ### 独立应用窗口
 
@@ -38,15 +35,15 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ### 用 Android 手机写入标签
 
-下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.10/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
+下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
 
 打开助手，扫描 Mac 上的设备码或粘贴写卡口令。核对蓝牙地址尾号，点「确认写入」，等出现「现在请贴卡」再贴近可写的 NDEF 标签。**原内容将被覆盖**，请先用空白标签测试。保持贴近直到校验通过，移开后再结束写卡。请勿转发设备码或口令。
 
 ## 从旧版升级
 
-在 MacManager 中检查更新即可升级。1.0.0 至 1.0.9 正式版和 1.0.10 测试版用户会看到 **1.0.10**。使用日期版本号的旧测试版会显示 **20261222**，安装后同为 1.0.10。手动升级时，请先退出 MacManager，打开对应的 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。
+在 MacManager 中检查更新即可升级。1.0.10 及更早的正式版和 1.0.10 测试版用户会看到 **1.0.11**。使用日期版本号的旧测试版会显示 **20261223**，安装后同为 1.0.11。手动升级时，请先退出 MacManager，打开对应的 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。
 
-从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.10)。
+从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.11)。
 
 两个架构的主程序和文件收发助手均以 macOS 14 为最低部署目标。Apple Silicon 版部分静态依赖由较新版 macOS 构建，尚未在 macOS 14 真机上验证。安装包使用 John's Team 自签名证书，未经 Apple 公证，不含独立 Finder 扩展。手机到 Intel Mac 的完整文件传输仍需真机验证。
 
@@ -61,6 +58,8 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 [互操作实现笔记（公开版）](docs/PROTOCOL-NOTES.md) 记录了设备发现、投屏、键鼠、剪贴板与文件传输的实现和已知限制。
 
 ## 无法连接设备时
+
+**华为分享可以传照片，超级终端却搜不到 Mac？** 请查看[常见问题与蓝牙配对修复步骤](docs/FAQ.md)。如果两端仍保留旧配对，只需处理这台手机和 Mac 之间的记录。
 
 先确认已登录并取得对应授权，再检查本地网络和蓝牙权限。环境检测全绿表示本机检查通过，手机仍需发现并连接 Mac。若手机的超级终端里看不到 Mac，请靠近 Mac 后重新发起配对。手机能发现 Mac 但华为分享接收失败时，请打开「设置」中的「环境检测」，查看定位权限、Wi-Fi 名称和华为分享接收状态。多屏协同拖拽或粘贴失败时，请同时检查 SIP、已签名系统卷和文件保险箱。
 
