@@ -4,20 +4,22 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ## 下载
 
-**[MacManager v1.0.11 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.11)** · 2026 年 12 月 23 日
+**[MacManager v1.0.12 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.12)** · 2026 年 12 月 25 日
 
 | Mac 类型 | 安装镜像 | 应用压缩包 | SHA-256 校验文件 |
 | --- | --- | --- | --- |
-| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MacManager-1.0.11-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MacManager-1.0.11-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/SHA256SUMS-1.0.11.txt) |
-| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MacManager-1.0.11-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MacManager-1.0.11-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/SHA256SUMS-1.0.11-x86_64.txt) |
+| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.12/MacManager-1.0.12-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.12/MacManager-1.0.12-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.12/SHA256SUMS-1.0.12.txt) |
+| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.12/MacManager-1.0.12-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.12/MacManager-1.0.12-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.12/SHA256SUMS-1.0.12-x86_64.txt) |
 
 [历史版本](https://github.com/suutaku/MacManager2/releases)
 
-### 1.0.11 更新内容
+### 1.0.12 更新内容
 
-- **修复文件拖放崩溃**　解决了从手机投屏窗口拖出文件到 Finder 时 MacManager 可能意外退出的问题。
-- **蓝牙配对列表去重**　同一蓝牙地址的重复记录只显示一次。名称相同但蓝牙地址不同的手机仍会分别显示。
-- **首次连接遇到问题时提供修复指引**　如果手机已移除配对信息（错误 14），或同一设备连续 3 次蓝牙连接超时，请到菜单栏或「设置 → 设备连接」查看处理步骤。提示不会自动删除配对记录。
+- **Wi-Fi 直连**　已配对的手机可从 MacManager 菜单栏的设备菜单切换到「Wi-Fi 直连」，用于投屏、从手机复制文字到 Mac，以及从 Mac 拖文件到手机。默认仍使用局域网。
+- **连接与恢复**　从已连接的主手机切换时，Mac 会先等待蓝牙认证。看到提示后，请解锁手机并打开「超级终端」。认证通过后会自动继续，无需再次点击。首次扫描未找到直连网络时，若时间允许，Mac 会自动补扫一次。
+- **连续复制和服务状态**　修复手机连续复制时后续文字可能无法同步的问题。改进切回局域网后剪贴板的恢复，并修正投屏服务可用时仍显示灰色的问题。
+
+直连期间 Mac 可能暂时离开当前 Wi-Fi，影响上网。请在网络允许中断时使用，并按系统提示完成授权。结束直连后，MacManager 会尝试恢复原网络。
 
 ### 独立应用窗口
 
@@ -35,17 +37,17 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ### 用 Android 手机写入标签
 
-下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.11/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
+下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.12/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.12/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
 
 打开助手，扫描 Mac 上的设备码或粘贴写卡口令。核对蓝牙地址尾号，点「确认写入」，等出现「现在请贴卡」再贴近可写的 NDEF 标签。**原内容将被覆盖**，请先用空白标签测试。保持贴近直到校验通过，移开后再结束写卡。请勿转发设备码或口令。
 
 ## 从旧版升级
 
-在 MacManager 中检查更新即可升级。1.0.10 及更早的正式版和 1.0.10 测试版用户会看到 **1.0.11**。使用日期版本号的旧测试版会显示 **20261223**，安装后同为 1.0.11。手动升级时，请先退出 MacManager，打开对应的 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。
+在 MacManager 中检查更新即可升级。1.0.11 及更早的正式版和 1.0.11 测试版用户会看到 **1.0.12**。使用日期版本号的旧测试版会显示 **20261225**，安装后同为 1.0.12。手动升级时，请先退出 MacManager，打开对应的 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。
 
-从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.11)。
+从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.12)。
 
-两个架构的主程序和文件收发助手均以 macOS 14 为最低部署目标。Apple Silicon 版部分静态依赖由较新版 macOS 构建，尚未在 macOS 14 真机上验证。安装包使用 John's Team 自签名证书，未经 Apple 公证，不含独立 Finder 扩展。手机到 Intel Mac 的完整文件传输仍需真机验证。
+两个架构的主程序和文件收发助手均以 macOS 14 为最低部署目标。Apple Silicon 版部分静态依赖由较新版 macOS 构建，尚未在 macOS 14 真机上验证。安装包使用 John's Team 自签名证书，未经 Apple 公证，不含独立 Finder 扩展。首次漏扫后的自动补扫已通过模拟测试，实际效果仍需更多设备验证。Intel Mac 的 Wi-Fi 直连和完整文件传输仍需真机验证。
 
 ## 登录和授权
 
