@@ -9,8 +9,9 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 | Mac 类型 | 安装镜像 | 应用压缩包 | SHA-256 校验文件 |
 | --- | --- | --- | --- |
 | Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/SHA256SUMS-1.0.15.txt) |
+| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/SHA256SUMS-1.0.15-x86_64.txt) |
 
-本次仅提供 Apple Silicon（arm64）安装包，不含 Intel x86_64 构建。
+提供 Apple Silicon（arm64）和 Intel（x86_64）版本，均要求 macOS 14 或更高版本。
 
 [历史版本](https://github.com/suutaku/MacManager2/releases)
 
@@ -65,7 +66,7 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 在 MacManager 中检查更新即可升级，当前正式版为 **1.0.15**。手动升级时，请先退出 MacManager，打开 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。请保留当前 macOS 用户、钥匙串和应用数据；已绑定的有效授权可继续使用。
 
-安装包使用 John's Team 自签名证书，未经 Apple 公证。首次启动若被系统拦截，请在 Finder 中右键打开，或到「系统设置 → 隐私与安全性」允许打开。本包为 Apple Silicon（arm64）版，最低 macOS 14。
+安装包使用 John's Team 自签名证书，未经 Apple 公证。首次启动若被系统拦截，请在 Finder 中右键打开，或到「系统设置 → 隐私与安全性」允许打开。提供 Apple Silicon（arm64）和 Intel（x86_64）版本，最低 macOS 14。Intel 版尚未在 Intel 真机完成完整功能验收，Wi‑Fi 直连和完整文件传输等场景仍需真机验证。
 
 ## 登录和授权
 
