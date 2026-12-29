@@ -4,22 +4,35 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ## 下载
 
-**[MacManager v1.0.13 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.13)** · 2026 年 12 月 26 日
+**[MacManager v1.0.15 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.15)** · 2026 年 12 月 29 日
 
 | Mac 类型 | 安装镜像 | 应用压缩包 | SHA-256 校验文件 |
 | --- | --- | --- | --- |
-| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.13/MacManager-1.0.13-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.13/MacManager-1.0.13-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.13/SHA256SUMS-1.0.13.txt) |
-| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.13/MacManager-1.0.13-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.13/MacManager-1.0.13-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.13/SHA256SUMS-1.0.13-x86_64.txt) |
+| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/SHA256SUMS-1.0.15.txt) |
+
+本次仅提供 Apple Silicon（arm64）安装包，不含 Intel x86_64 构建。
 
 [历史版本](https://github.com/suutaku/MacManager2/releases)
 
-### 1.0.13 更新内容
+### 1.0.15 更新内容
 
-- **微信单图拖拽**　在主投屏里打开手机微信聊天页，从 Mac 拖入一张图片。MacManager 会尝试唤起手机软键盘并粘贴图片，等预览出现后由你确认发送或取消。请一次拖一张。
-- **投屏输入法**　默认使用手机输入法。习惯用 Mac 输入法的用户可以在设置中关闭「使用手机输入法」，重新开始投屏后生效。
-- **减少拖图等待**　局域网投屏时提前建立文件传输通道，拖入图片时复用剪贴板同步进度。实际等待时间取决于手机和网络状态。
+- **校园网 / 企业网兼容（经网关转发）**　当手机和 Mac 在同一 Wi-Fi 却因客户端隔离无法互访时，可在「设置 → 设备连接 → 校园网 / 企业网兼容」输入手机当前 IPv4 地址，经管理员授权后临时添加手机专用的网关主机路由并发送单播发现请求。默认路由不变，Mac 仍可正常上网；停止、退出应用或网络变化时会自动清理。该功能要求手机与 Mac 在同一 IPv4 子网，且网关允许客户端经网关互访；如果网关也拦截则无效。详细说明见下方。
+- **修复设备注册失败**　修复部分已授权用户在注册凭证续期时出现「设备注册失败」的问题。设备注册优先使用本机离线授权中的正式注册材料，在线注册签名密钥也已更新。
+- **手机热点下首次连接**　手机开启个人热点、同账号但局域网发现不可用时，Mac 可通过蓝牙认证后发起 Wi-Fi Direct 邀请。完成手机上的信任确认后，直接在同一个直连组上启动协同和投屏，无需再重新组网。
+- **多屏协同设备列表**　同时显示已配对设备和蓝牙扫描发现的未配对手机（「发现的手机」）。对每台设备按其是否已有配对/信任记录决定连接方式：未匹配过走首次匹配，匹配过走原有直连。
+- **诊断日志**　账号页可复制本机设备标识；诊断日志会自动上传，便于排查连接问题。
+- **授权入口调整**　应用内购买入口暂时关闭；需要购买或开通授权请通过小红书联系作者。已有在线/离线授权不受影响，可继续使用。
 
-[查看微信拖图和输入法常见问题](docs/FAQ.md)
+[查看常见问题](docs/FAQ.md)
+
+### 校园网 / 企业网兼容
+
+如果手机和 Mac 连接同一个 Wi-Fi 但互相 `ping` 不通（客户端隔离），可在「设置 → 设备连接 → 校园网 / 企业网兼容」输入手机当前 IPv4 地址，保持「经网关转发」开启并点击「开始兼容发现」。系统会请求管理员授权；授权后应用会临时添加一条 `手机IP via 网关` 的主机路由，并向手机发送单播发现请求。
+
+- 默认路由不变，Mac 仍可正常上网；停止、退出应用、切换账号或网络变化时会自动清理该主机路由。
+- 仅适用于手机与 Mac 处于同一 IPv4 子网、且网关允许客户端经网关互访的网络；如果学校或公司网关同样拦截，则无法生效。
+- 需要管理员密码，密码只在 macOS 系统弹窗中输入。
+- 该功能尚未在大规模真机环境完成验收，欢迎反馈日志。
 
 ### Wi-Fi 直连
 
@@ -45,21 +58,20 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ### 用 Android 手机写入标签
 
-下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.13/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.13/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
+下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
 
 打开助手，扫描 Mac 上的设备码或粘贴写卡口令。核对蓝牙地址尾号，点「确认写入」，等出现「现在请贴卡」再贴近可写的 NDEF 标签。**原内容将被覆盖**，请先用空白标签测试。保持贴近直到校验通过，移开后再结束写卡。请勿转发设备码或口令。
 
 ## 从旧版升级
 
-在 MacManager 中检查更新即可升级。1.0.12 及更早的正式版和 1.0.12 测试版用户会看到 **1.0.13**。使用日期版本号的旧测试版会显示 **20261226**，安装后同为 1.0.13。手动升级时，请先退出 MacManager，打开对应的 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。
+在 MacManager 中检查更新即可升级，当前正式版为 **1.0.15**。手动升级时，请先退出 MacManager，打开 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。请保留当前 macOS 用户、钥匙串和应用数据；已绑定的有效授权可继续使用。
 
-从旧测试版首次升级时，应用会自动清理经校验的旧注册文件和对应的旧钥匙串条目。如需保留原件，请在升级前备份。详见[升级说明](https://github.com/suutaku/MacManager2/releases/tag/v1.0.13)。
-
-两个架构的主程序和文件收发助手均以 macOS 14 为最低部署目标。Apple Silicon 版部分静态依赖由较新版 macOS 构建，尚未在 macOS 14 真机上验证。安装包使用 John's Team 自签名证书，未经 Apple 公证，不含独立 Finder 扩展。首次漏扫后的自动补扫已通过模拟测试，实际效果仍需更多设备验证。Intel Mac 的 Wi-Fi 直连和完整文件传输仍需真机验证。
+安装包使用 John's Team 自签名证书，未经 Apple 公证。首次启动若被系统拦截，请在 Finder 中右键打开，或到「系统设置 → 隐私与安全性」允许打开。本包为 Apple Silicon（arm64）版，最低 macOS 14。
 
 ## 登录和授权
 
 - 登录华为账号后即可使用华为分享和文件中转站，试用不限时。
+- 应用内购买入口暂时关闭；如需购买或开通授权，请通过小红书联系作者。
 - 多屏协同需要 Level 2 或 Level 3 授权。请在设置的账号页面复制申请码，向签发人申请与当前账号和 Mac 匹配的授权文件，再点击「导入授权文件」。设备仍需完成注册和信任配对。
 - 请勿公开分享申请码、授权文件、登录凭据或完整日志。
 
