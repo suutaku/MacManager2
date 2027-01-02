@@ -4,24 +4,27 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ## 下载
 
-**[MacManager v1.0.15 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.15)** · 2026 年 12 月 29 日
+**[MacManager v1.0.16 正式版](https://github.com/suutaku/MacManager2/releases/tag/v1.0.16)** · 2027 年 1 月 2 日
 
 | Mac 类型 | 安装镜像 | 应用压缩包 | SHA-256 校验文件 |
 | --- | --- | --- | --- |
-| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/SHA256SUMS-1.0.15.txt) |
-| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MacManager-1.0.15-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/SHA256SUMS-1.0.15-x86_64.txt) |
+| Apple Silicon | [arm64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.16/MacManager-1.0.16-arm64.dmg) | [arm64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.16/MacManager-1.0.16-arm64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.16/SHA256SUMS-1.0.16.txt) |
+| Intel | [x86_64 DMG](https://github.com/suutaku/MacManager2/releases/download/v1.0.16/MacManager-1.0.16-x86_64.dmg) | [x86_64 ZIP](https://github.com/suutaku/MacManager2/releases/download/v1.0.16/MacManager-1.0.16-x86_64.zip) | [校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.16/SHA256SUMS-1.0.16-x86_64.txt) |
 
-提供 Apple Silicon（arm64）和 Intel（x86_64）版本，均要求 macOS 14 或更高版本。
+提供 Apple Silicon（arm64）和 Intel（x86_64）版本，均要求 macOS 14 或更高版本。Intel 版尚未在 Intel 真机完成完整功能验收。
 
 [历史版本](https://github.com/suutaku/MacManager2/releases)
 
-### 1.0.15 更新内容
+### 1.0.16 更新内容
 
-- **校园网 / 企业网兼容（经网关转发）**　当手机和 Mac 在同一 Wi-Fi 却因客户端隔离无法互访时，可在「设置 → 设备连接 → 校园网 / 企业网兼容」输入手机当前 IPv4 地址，经管理员授权后临时添加手机专用的网关主机路由并发送单播发现请求。默认路由不变，Mac 仍可正常上网；停止、退出应用或网络变化时会自动清理。该功能要求手机与 Mac 在同一 IPv4 子网，且网关允许客户端经网关互访；如果网关也拦截则无效。详细说明见下方。
-- **修复设备注册失败**　修复部分已授权用户在注册凭证续期时出现「设备注册失败」的问题。设备注册优先使用本机离线授权中的正式注册材料，在线注册签名密钥也已更新。
-- **手机热点下首次连接**　手机开启个人热点、同账号但局域网发现不可用时，Mac 可通过蓝牙认证后发起 Wi-Fi Direct 邀请。完成手机上的信任确认后，直接在同一个直连组上启动协同和投屏，无需再重新组网。
-- **多屏协同设备列表**　同时显示已配对设备和蓝牙扫描发现的未配对手机（「发现的手机」）。对每台设备按其是否已有配对/信任记录决定连接方式：未匹配过走首次匹配，匹配过走原有直连。
-- **诊断日志**　账号页可复制本机设备标识；诊断日志会自动上传，便于排查连接问题。
+- **通信共享**　新增与局域网、Wi-Fi 直连并列的连接方式。连接后 Mac 可使用手机网络，停止连接或退出应用时恢复原 Wi-Fi、IPv4、路由和 DNS。
+- **通信共享下按需协同**　连接期间可以按需使用投屏、文件、剪贴板和键鼠共享；连接成功后不会自动投屏，投屏菜单提供「停止投屏」，停止投屏不会断开连接，之后可以再次手动投屏。
+- **连接稳定性**　改进通信共享反复开关、第二轮连接、手机残留状态和启动响应延迟等场景；停止或退出时释放手机侧连接并恢复局域网。
+- **直连权限与管理员授权**　P2P 网络配置改由 root 助手完成，不再反复弹出管理员密码框；环境检测新增 Wi-Fi 直连「网络配置」和「定位」权限，可在设置中安装或修复直连助手。
+- **Wi-Fi 直连体验**　减少连接与恢复等待；修复手动投屏排队、取消和时序竞态，投屏后剪贴板可继续同步。
+- **校园网 / 企业网兼容**　Wi-Fi 抖动或休眠后自动恢复网关路由和单播发现。
+- **更新日志可滚动**　「设置 → 软件更新」中的更新日志改为固定高度滚动区域，内容超出时可以滚动查看，不再撑高设置窗口。
+- **诊断与授权**　手动上传日志后 6 小时内暂停自动上传；在授权状态行连续点击 5 次可复制申请码。
 
 [查看常见问题](docs/FAQ.md)
 
@@ -58,13 +61,13 @@ macOS 端华为多屏协同和华为分享的兼容实现。本仓库只提供�
 
 ### 用 Android 手机写入标签
 
-下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.15/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
+下载 [MM写卡助手 0.1.1 APK](https://github.com/suutaku/MacManager2/releases/download/v1.0.16/MMWriter-0.1.1.apk) 和 [SHA-256 校验文件](https://github.com/suutaku/MacManager2/releases/download/v1.0.16/MMWriter-0.1.1.sha256)。需要支持 NFC 且能安装 APK 的 Android 8.0 或更高版本手机。也可以借另一部 Android 手机制作标签。装过调试版的用户需要先卸载调试版。
 
 打开助手，扫描 Mac 上的设备码或粘贴写卡口令。核对蓝牙地址尾号，点「确认写入」，等出现「现在请贴卡」再贴近可写的 NDEF 标签。**原内容将被覆盖**，请先用空白标签测试。保持贴近直到校验通过，移开后再结束写卡。请勿转发设备码或口令。
 
 ## 从旧版升级
 
-在 MacManager 中检查更新即可升级，当前正式版为 **1.0.15**。手动升级时，请先退出 MacManager，打开 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。请保留当前 macOS 用户、钥匙串和应用数据；已绑定的有效授权可继续使用。
+在 MacManager 中检查更新即可升级，当前正式版为 **1.0.16**。手动升级时，请先退出 MacManager，打开 DMG 或解压 ZIP，将 MacManager.app 拖到「应用程序」并替换旧版。请保留当前 macOS 用户、钥匙串和应用数据；已绑定的有效授权可继续使用。
 
 安装包使用 John's Team 自签名证书，未经 Apple 公证。首次启动若被系统拦截，请在 Finder 中右键打开，或到「系统设置 → 隐私与安全性」允许打开。提供 Apple Silicon（arm64）和 Intel（x86_64）版本，最低 macOS 14。Intel 版尚未在 Intel 真机完成完整功能验收，Wi‑Fi 直连和完整文件传输等场景仍需真机验证。
 
